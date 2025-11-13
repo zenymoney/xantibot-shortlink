@@ -1,0 +1,15 @@
+RewriteEngine On
+RewriteBase /
+
+# Abaikan file dan folder asli (404.php, robots.txt, dll)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route custom (prioritas sebelum keyname umum)
+RewriteRule ^r/([^/]+)/?$ index.php?keyname=$1 [L,QSA]
+RewriteRule ^k/([^/]+)/?$ index.php?keyname=$1 [L,QSA]
+RewriteRule ^pay/([^/]+)/?$ index.php?keyname=$1 [L,QSA]
+
+# Default shortlink: domain.com/{keyname}
+RewriteRule ^([^/]+)/?$ index.php?keyname=$1 [L,QSA]
